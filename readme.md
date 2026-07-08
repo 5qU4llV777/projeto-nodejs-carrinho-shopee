@@ -1,101 +1,99 @@
-<!--START_SECTION:header-->
-<div align="center">
-  <p align="center">
-    <img 
-      alt="DIO Education" 
-      src="https://raw.githubusercontent.com/digitalinnovationone/template-github-trilha/main/.github/assets/logo.webp" 
-      width="100px" 
-    />
-    <h1>Recriando a lógica do carrinho de compras da Shopee</h1>
-  </p>
-</div>
-<!--END_SECTION:header-->
+# 🛒 Shopee Cart
 
-<p align="center">
-  <img src="https://img.shields.io/static/v1?label=DIO&message=Education&color=E94D5F&labelColor=202024" alt="DIO Project" />
-  <a href="NIVEL"><img  src="https://img.shields.io/static/v1?label=Nivel&message=Basico&color=E94D5F&labelColor=202024" alt="Nivel"></a>
+Um carrinho de compras interativo feito em Node.js, rodando direto no terminal, com persistencia de dados usando SQLite local (node:sqlite, modulo nativo do Node - sem precisar instalar nenhuma dependencia de banco de dados).
 
-</p>
+## Funcionalidades
 
-<!--  -->
-<table align="center">
-<thead>
-  <tr>
-    <td>
-        <p align="center">Felipe Aguiar</p>
-        <a href="https://github.com/felipeAguiarCode">
-        <img src="https://avatars0.githubusercontent.com/u/37452836?v=3&s=115" alt="@felipeAguiarCode"><br>
-      </a>
-    </td>
-    <td colspan="3">
-    <p>🎉 10y+ em sistemas comerciais com .NET C# e NODE.JS.
-      <br/>
-     🌟 Desenvolvedor fullstack - Coordenador de educação na DIO
-      <br/>
-    👨‍💻 Foco em front-ends SPA com React, Angular e Vue.js
-    </p>
-      <a 
-      href="https://www.linkedin.com/in/felipe-me/" 
-      align="center">
-           <img 
-            align="center" 
-            alt="Material de Apoio" 
-            src="https://img.shields.io/badge/LinkedIn-0077B5?style=for-the-badge&logo=linkedin&logoColor=white"
-            >
-        </a>
-        <a href="https://www.instagram.com/felipeaguiar.exe/" target="_blank">
-            <img 
-              align="center" 
-              alt="Instagram" 
-              src="https://img.shields.io/badge/Instagram-E4405F?style=for-the-badge&logo=instagram&logoColor=white"
-            >
-        </a>
-    </td>
-  </tr>
-</thead>
-</table>
-<!--  -->
+- Catalogo de produtos para escolher
+- Adicionar itens ao carrinho (com quantidade escolhida por voce)
+- Remover uma unidade de um item
+- Remover um item completamente do carrinho
+- Visualizar o carrinho atual
+- Calcular o valor total do carrinho
+- Persistencia em banco de dados: os dados do carrinho nao se perdem ao fechar o programa
 
-<br/>
-<br/>
+## Requisitos
 
-## 💻 Descrição Do Projeto
+- Node.js versao 22.5 ou superior (para suporte ao modulo nativo node:sqlite)
 
-Vamos criar a lógica por trás do carrinho de compras da shopee, aonde o carrinho armazene itens e faça o cálculo total e de sub-itens automaticamente.
+Verifique sua versao com:
 
-## 📚 Pré-requisitos de Habilidades e Níveis de Conhecimento
+```
+node -v
+```
 
-Antes de ingressar neste conteúdo, é necessário possuir conhecimento prévio nas seguintes áreas:
+## Estrutura do projeto
 
-- [habilidades ou conhecimentos prévios necessários]
+```
+projeto-nodejs-carrinho-shopee/
+  package.json
+  src/
+    index.js          (menu interativo, ponto de entrada)
+    db.js             (conexao e criacao das tabelas no SQLite)
+    shopee.db         (arquivo do banco, gerado automaticamente)
+    services/
+      item.js         (criacao/atualizacao de itens no banco)
+      cart.js          (logica do carrinho: adicionar, remover, exibir, calcular total)
+```
 
-  - Javascript | Intermediário
-  - Node | Básico
-  - Modularização | Básica
+## Como rodar
 
-- [Outros pré-requisitos]
+1. Clone ou baixe este repositorio
+2. No terminal, acesse a pasta do projeto:
 
-  - Lógica de Programação | Intermediário
+```
+cd projeto-nodejs-carrinho-shopee
+```
 
-## 🛠️ Habilidades e Sub-habilidades que vamos aprender neste conteúdo
+3. Rode o projeto:
 
-- Modularização | Intermediária
+```
+node src/index.js
+```
 
-## 🎯 Objetivos e Resultados Esperados
+Nao e necessario rodar npm install, ja que o projeto nao depende de nenhuma biblioteca externa - tudo e feito com modulos nativos do Node (node:sqlite, node:readline).
 
-Após a conclusão do curso/projeto, os estudantes estarão aptos a:
+Voce pode ver um aviso "ExperimentalWarning: SQLite is an experimental feature..." no terminal. Isso e normal - o modulo node:sqlite ainda e experimental no Node 22, mas funciona perfeitamente para este projeto.
 
-- Modularizar projetos com maior propriedade
-- Como organizar pensamento lógico e funcional
-- Base para organizar projetos
+## Como usar
 
-<!--START_SECTION:footer-->
+Ao rodar o projeto, um menu aparece no terminal:
 
-<br />
-<br />
+```
+===== Shopee Cart =====
+1. Ver catalogo
+2. Adicionar item ao carrinho
+3. Remover 1 unidade de um item
+4. Remover item completamente
+5. Ver carrinho
+6. Ver total
+0. Sair
+===========================
+```
 
-<p align="center">
-  <a href="https://www.dio.me/" target="_blank">
-    <img align="center" src="https://raw.githubusercontent.com/digitalinnovationone/template-github-trilha/main/.github/assets/footer.png" alt="banner"/>
-  </a>
-</p>
+Basta digitar o numero da opcao desejada e apertar Enter. O programa guia voce em cada passo (por exemplo, ao escolher "Adicionar item", ele mostra o catalogo disponivel e pede a quantidade).
+
+## Sobre o banco de dados
+
+O projeto usa SQLite como banco de dados local, atraves do modulo nativo node:sqlite. O arquivo shopee.db e criado automaticamente na primeira execucao, dentro da pasta src/.
+
+Duas tabelas sao utilizadas:
+
+| Tabela       | Descricao                                                    |
+|--------------|---------------------------------------------------------------|
+| items        | Guarda os produtos criados (nome, preco, quantidade)           |
+| cart_items   | Guarda os itens que estao no carrinho, referenciando items      |
+
+Como os dados ficam salvos no arquivo shopee.db, o carrinho persiste mesmo depois de fechar o terminal - na proxima vez que voce rodar o projeto, o carrinho continua de onde parou.
+
+Se quiser reiniciar o carrinho do zero, basta apagar o arquivo shopee.db antes de rodar o projeto novamente.
+
+## Tecnologias utilizadas
+
+- Node.js
+- node:sqlite - modulo nativo de banco de dados SQLite
+- node:readline - modulo nativo para entrada de dados interativa no terminal
+
+## Licenca
+
+Projeto livre para fins de estudo e aprendizado.
